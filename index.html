@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Time Calculator</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        h2 {
+            margin: 10px 0;
+            color: #34495e;
+            font-weight: normal;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+        }
+
+        p {
+            margin: 5px 0 20px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            border-color: #2c3e50;
+            outline: none;
+        }
+
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1a252f;
+        }
+
+        #risultato {
+            margin-top: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Time Machine</h1>
+
+    <h2>Oggi è:</h2>
+    <p id="oggi"></p>
+
+    <label>Data di partenza</label>
+    <input type="date" id="dataPartenza">
+
+    <label>Aggiungi anni</label>
+    <input type="number" id="anni" placeholder="Anni">
+
+    <label>Aggiungi mesi</label>
+    <input type="number" id="mesi" placeholder="Mesi">
+
+    <button onclick="calcolaData()">Calcola</button>
+
+    <h2 id="risultato">Sarà il:</h2>
+    <h4>© Alessandro Corlia 2026</h4>
+</div>
+
+<script>
+    const oggi = new Date();
+
+    // Mostra oggi
+    document.getElementById("oggi").innerText =
+        oggi.toLocaleDateString("it-IT");
+
+    // Imposta la data di default nel campo input
+    document.getElementById("dataPartenza").value =
+        oggi.toISOString().split("T")[0];
+
+    function calcolaData() {
+    let anni = parseInt(document.getElementById("anni").value) || 0;
+    let mesi = parseInt(document.getElementById("mesi").value) || 0;
+
+    let dataInput = document.getElementById("dataPartenza").value;
+    let dataBase = dataInput ? new Date(dataInput) : new Date();
+
+    let giorno = dataBase.getDate();
+
+    // Imposta al giorno 1 per evitare overflow
+    dataBase.setDate(1);
+
+    dataBase.setFullYear(dataBase.getFullYear() + anni);
+    dataBase.setMonth(dataBase.getMonth() + mesi);
+
+    // Trova ultimo giorno del mese
+    let ultimoGiorno = new Date(
+        dataBase.getFullYear(),
+        dataBase.getMonth() + 1,
+        0
+    ).getDate();
+
+    // Ripristina giorno (senza sforare)
+    dataBase.setDate(Math.min(giorno, ultimoGiorno));
+
+    document.getElementById("risultato").innerText =
+        "Sarà il: " + dataBase.toLocaleDateString("it-IT");
+}
+</script>
+
+</body>
+</html>
